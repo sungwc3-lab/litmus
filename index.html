@@ -1,707 +1,101 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>가치관 실험실 Litmus</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="polish.css">
-<script>
-window.__LITMUS_TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"palette":"litmus","headFont":"dm-serif","bodyFont":"noto-sans"}/*EDITMODE-END*/;
-// 환경 자동 감지: 배포된 사이트(GitHub Pages 등)에서는 이미지 ON, 이 작업 미리보기에서는 OFF.
-// 강제로 켜거나 끄려면 true/false 값으로 바꾸세요.
-window.LITMUS_HAS_IMAGES = !/claudeusercontent|claude\.ai|localhost/i.test(location.hostname);
-</script>
-<style>
-:root {
-  --blue: #4A80B5;
-  --blue-light: #D6E8F7;
-  --blue-dark: #2C5F8A;
-  --orange: #F07C00;
-  --orange-light: #FFF3E0;
-  --green: #2DA06B;
-  --cream: #FAF8F3;
-  --warm: #F5EFE6;
-  --dark: #1C1917;
-  --text: #2D2B28;
-  --muted: #78746E;
-  --border: #E8E0D6;
-  --white: #FFFFFF;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,243,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.nav-brand{font-family:'DM Serif Display',serif;font-size:15px;color:var(--dark);text-decoration:none;letter-spacing:0.02em;}
-.nav-brand span{color:var(--blue);}
-.nav-links{display:flex;gap:28px;list-style:none;}
-.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:400;transition:color 0.2s;}
-.nav-links a:hover{color:var(--blue);}
-.nav-cta{background:var(--blue);color:#fff;border:none;border-radius:100px;padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;transition:background 0.2s,transform 0.15s;}
-.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px);}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:all 0.3s;}
-.hamburger.on span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger.on span:nth-child(2){opacity:0;}
-.hamburger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(250,248,243,0.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:20px 6%;flex-direction:column;gap:0;z-index:99;}
-.mobile-menu.on{display:flex;}
-.mobile-menu li{list-style:none;border-bottom:1px solid var(--border);}
-.mobile-menu li:last-child{border-bottom:none;}
-.mobile-menu a{display:block;padding:14px 0;font-size:15px;color:var(--text);text-decoration:none;font-weight:400;}
-.mobile-menu a:hover{color:var(--blue);}
-.mobile-cta{margin-top:16px;}
-.mobile-cta a{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:100px;padding:12px;font-size:14px;font-weight:500;text-decoration:none;}
-@media(max-width:768px){.nav-links{display:none;}.nav-cta{display:none;}.hamburger{display:flex;}}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding:80px 6% 60px;position:relative;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#FAF8F3 0%,#F0EAE0 50%,#E8F0F8 100%);z-index:0;}
-.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:radial-gradient(circle,var(--blue) 1px,transparent 1px);background-size:32px 32px;z-index:1;}
-.hero-content{position:relative;z-index:2;max-width:620px;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:12px;color:var(--muted);margin-bottom:28px;animation:fadeUp 0.6s ease both;}
-.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
-.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,5vw,48px);line-height:1.15;color:var(--dark);margin-bottom:10px;animation:fadeUp 0.6s 0.1s ease both;opacity:0;}
-.hero-title em{color:var(--blue);font-style:italic;}
-.hero-brand{font-size:13px;color:var(--muted);margin-bottom:20px;animation:fadeUp 0.6s 0.15s ease both;opacity:0;letter-spacing:0.05em;}
-.hero-sub{font-size:17px;color:var(--muted);line-height:1.7;margin-bottom:36px;animation:fadeUp 0.6s 0.2s ease both;opacity:0;font-weight:300;}
-.hero-cta{display:flex;flex-direction:column;gap:10px;animation:fadeUp 0.6s 0.3s ease both;opacity:0;}
-.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;}
-.btn-primary{background:var(--blue);color:#fff;border:none;border-radius:100px;padding:13px 28px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.15s;}
-.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);}
-.btn-secondary{background:transparent;color:var(--text);border:1.5px solid var(--border);border-radius:100px;padding:13px 28px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;}
-.btn-secondary:hover{border-color:var(--blue);color:var(--blue);}
-.hero-cards{position:absolute;right:-40px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr;gap:12px;opacity:0;animation:fadeLeft 0.8s 0.4s ease both;z-index:2;}
-@media(max-width:900px){.hero-cards{display:none;}}
-.hero-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px;width:140px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,0.06);}
-.hero-card-icon{font-size:28px;margin-bottom:8px;}
-.hero-card-name{font-size:13px;font-weight:500;color:var(--dark);}
-.hero-card-en{font-size:11px;color:var(--muted);margin-top:2px;}
-
-/* SECTION COMMON */
-section{padding:80px 6%;}
-.section-label{font-size:12px;font-weight:500;color:var(--blue);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
-.section-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);color:var(--dark);line-height:1.2;margin-bottom:16px;}
-.section-desc{font-size:16px;color:var(--muted);line-height:1.75;font-weight:300;max-width:560px;}
-
-/* EXPERIMENT */
-.experiment{background:var(--dark);color:var(--white);padding:60px 6%;}
-.exp-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto;}
-@media(max-width:768px){.exp-inner{grid-template-columns:1fr;gap:32px;}}
-.exp-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:20px;}
-.exp-badge-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite;}
-.exp-title{font-family:'DM Serif Display',serif;font-size:clamp(24px,3vw,34px);color:var(--white);line-height:1.25;margin-bottom:16px;}
-.exp-desc{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:28px;font-weight:300;}
-.exp-meta{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
-.exp-meta-row{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.6);}
-.exp-meta-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
-.btn-exp{background:var(--orange);color:#fff;border:none;border-radius:100px;padding:14px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;}
-.btn-exp:hover{background:#D96E00;transform:translateY(-2px);}
-.exp-visual{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;}
-.exp-card-item{background:rgba(255,255,255,0.08);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
-.exp-card-icon2{font-size:24px;}
-.exp-card-text{font-size:14px;color:rgba(255,255,255,0.85);font-weight:400;}
-.exp-card-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;}
-
-/* ABOUT */
-.about{background:var(--white);}
-.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-@media(max-width:768px){.about-inner{grid-template-columns:1fr;gap:40px;}}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
-.stat-card{background:var(--warm);border-radius:16px;padding:20px;}
-.stat-num{font-family:'DM Serif Display',serif;font-size:36px;color:var(--blue);line-height:1;}
-.stat-label{font-size:13px;color:var(--muted);margin-top:4px;}
-.about-right{display:flex;flex-direction:column;gap:16px;}
-.about-point{display:flex;gap:14px;align-items:flex-start;}
-.about-point-num{width:32px;height:32px;border-radius:8px;background:var(--blue-light);color:var(--blue);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
-.about-point-text{font-size:15px;color:var(--muted);line-height:1.65;}
-.about-point-text strong{color:var(--dark);font-weight:500;}
-
-/* LIBRARY PREVIEW */
-.library{background:var(--warm);}
-.lib-header{max-width:1100px;margin:0 auto 40px;}
-.lib-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:36px;}
-.lib-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;text-decoration:none;}
-.lib-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.1);border-color:var(--blue);}
-.lib-card img{width:60px;height:60px;object-fit:contain;margin-bottom:8px;}
-.lib-card-placeholder{width:60px;height:60px;border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:24px;}
-.lib-card-name{font-size:13px;font-weight:500;color:var(--dark);}
-.lib-card-en{font-size:11px;color:var(--muted);margin-top:2px;}
-.lib-footer{text-align:center;}
-.btn-lib{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:var(--white);border:none;border-radius:100px;padding:14px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;transition:all 0.2s;}
-.btn-lib:hover{background:#333;transform:translateY(-2px);}
-
-/* ARCHIVE */
-.archive{background:var(--white);}
-.archive-inner{max-width:1100px;margin:0 auto;}
-.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:40px;}
-.arc-card{border:1px solid var(--border);border-radius:16px;padding:24px;transition:all 0.2s;position:relative;overflow:hidden;}
-.arc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);opacity:0;transition:opacity 0.2s;}
-.arc-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.08);}
-.arc-card:hover::before{opacity:1;}
-.arc-num{font-size:12px;color:var(--blue);font-weight:500;margin-bottom:8px;letter-spacing:0.05em;}
-.arc-name{font-size:16px;font-weight:500;color:var(--dark);line-height:1.35;}
-.arc-img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:12px;background:var(--warm);}
-.arc-img-placeholder{width:100%;height:140px;border-radius:10px;margin-top:12px;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:32px;}
-.arc-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-top:6px;font-weight:300;}
-.arc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.arc-tag{font-size:11px;background:var(--blue-light);color:#185FA5;border-radius:100px;padding:3px 10px;}
-.arc-expandable{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
-.arc-card:hover .arc-expandable{max-height:200px;}
-.arc-expand-inner{padding-top:12px;margin-top:12px;border-top:1px solid var(--border);}
-.arc-record{display:flex;flex-direction:column;gap:5px;}
-.arc-record-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
-.arc-record-icon{font-size:13px;color:var(--blue);}
-
-/* VOICES */
-.voices{background:var(--dark);padding:80px 6%;}
-.voices-inner{max-width:1100px;margin:0 auto;}
-.voices-label{font-size:12px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
-.voices-title{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,36px);color:var(--white);margin-bottom:48px;}
-.voices-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px;}
-@media(max-width:768px){.voices-grid{grid-template-columns:1fr;}}
-.voice-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;}
-.voice-quote{font-size:20px;color:var(--blue-light);font-family:'DM Serif Display',serif;margin-bottom:16px;line-height:1.3;}
-.voice-text{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:20px;font-weight:300;}
-.voice-from{font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.04em;}
-.data-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-@media(max-width:768px){.data-row{grid-template-columns:1fr;}}
-.data-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px;}
-.data-label{font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:14px;letter-spacing:0.05em;}
-.data-items{display:flex;flex-direction:column;gap:8px;}
-.data-item{display:flex;align-items:center;justify-content:space-between;}
-.data-item-name{font-size:13px;color:rgba(255,255,255,0.75);}
-.data-bar-wrap{flex:1;margin:0 10px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;}
-.data-bar{height:4px;background:var(--blue);border-radius:2px;}
-.data-pct{font-size:12px;color:rgba(255,255,255,0.4);min-width:32px;text-align:right;}
-.combo-items{display:flex;flex-direction:column;gap:10px;}
-.combo-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.combo-tag{background:rgba(74,128,181,0.2);color:var(--blue-light);border:1px solid rgba(74,128,181,0.3);border-radius:100px;padding:3px 10px;font-size:12px;}
-.combo-plus{color:rgba(255,255,255,0.3);font-size:12px;}
-.combo-arrow{color:rgba(255,255,255,0.2);font-size:12px;margin:0 4px;}
-
-/* STORE */
-.store{background:var(--orange-light);padding:80px 6%;}
-.store-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-@media(max-width:768px){.store-inner{grid-template-columns:1fr;gap:40px;}}
-.store-quote{font-family:'DM Serif Display',serif;font-size:clamp(20px,2.5vw,28px);color:var(--dark);line-height:1.4;margin-bottom:24px;font-style:italic;}
-.store-desc{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:32px;font-weight:300;}
-.btn-store{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:100px;padding:13px 28px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;transition:all 0.2s;opacity:0.7;}
-.store-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.store-item{background:var(--white);border-radius:16px;padding:24px;text-align:center;border:1px solid rgba(240,124,0,0.15);}
-.store-item-icon{font-size:32px;margin-bottom:10px;}
-.store-item-name{font-size:14px;font-weight:500;color:var(--dark);}
-.store-item-badge{display:inline-block;margin-top:8px;font-size:11px;background:rgba(240,124,0,0.12);color:var(--orange);border-radius:100px;padding:2px 10px;}
-a.store-item{display:block;text-decoration:none;border-color:var(--blue);transition:transform 0.15s,box-shadow 0.2s;}
-a.store-item:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(74,128,181,0.18);}
-.store-item-badge.on-sale{background:var(--blue);color:#fff;font-weight:500;}
-
-/* CTA */
-.cta-section{background:var(--blue);padding:80px 6%;text-align:center;}
-.cta-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,46px);color:var(--white);margin-bottom:16px;}
-.cta-sub{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:40px;font-weight:300;}
-.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
-.btn-white{background:var(--white);color:var(--blue);border:none;border-radius:100px;padding:14px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;transition:all 0.2s;}
-.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
-.btn-outline-white{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.4);border-radius:100px;padding:14px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;transition:all 0.2s;}
-.btn-outline-white:hover{border-color:var(--white);background:rgba(255,255,255,0.1);}
-.cta-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
-.cta-link{font-size:14px;color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s;}
-.cta-link:hover{color:var(--white);}
-
-/* FOOTER */
-footer{background:var(--dark);padding:32px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
-.footer-brand{font-family:'DM Serif Display',serif;font-size:14px;color:rgba(255,255,255,0.4);}
-.footer-copy{font-size:12px;color:rgba(255,255,255,0.25);}
-
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fadeLeft{from{opacity:0;transform:translate(30px,-50%);}to{opacity:0.9;transform:translate(0,-50%);}}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
-.reveal.visible{opacity:1;transform:none;}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가치관 실험실 · 가치관으로 즐겁게 나를 알아가는 경험</title>
+<meta name="description" content="심리학을 카드와 게임, 대화 같은 경험으로 바꿔 즐겁게 나를 알아가도록 돕는 가치관 실험실.">
+<link rel="icon" href="images/common/favicon.png">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="site-header"></div>
 
-<nav>
-  <a class="nav-brand" href="#">가치관 실험실 <span>"Litmus"</span></a>
-  <ul class="nav-links">
-    <li><a href="#experiment">이번 실험</a></li>
-    <li><a href="#library">라이브러리</a></li>
-    <li><a href="auction.html">가치관 경매</a></li>
-    <li><a href="#archive">실험 기록</a></li>
-    <li><a href="#store">스토어</a></li>
-  </ul>
-  <a class="nav-cta" href="https://donghaeng.club/meetups/12761" target="_blank">실험 참여하기</a>
-  <button class="hamburger" id="hamburger" aria-label="메뉴">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<ul class="mobile-menu" id="mobileMenu">
-  <li><a href="#experiment" onclick="closeMenu()">이번 실험</a></li>
-  <li><a href="#library" onclick="closeMenu()">라이브러리</a></li>
-  <li><a href="auction.html">가치관 경매</a></li>
-  <li><a href="#archive" onclick="closeMenu()">실험 기록</a></li>
-  <li><a href="#store" onclick="closeMenu()">스토어</a></li>
-  <li class="mobile-cta"><a href="https://donghaeng.club/meetups/12761" target="_blank">실험 참여하기 →</a></li>
-</ul>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-pattern"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      가치관 실험실 "Litmus"
-    </div>
-    <h1 class="hero-title">
-      나만의 선명한 가치관으로,<br>
-      인생이라는 실험을<br>
-      <em>유쾌하게</em>
-    </h1>
-    <p class="hero-brand">VALUE LAB · LITMUS</p>
-    <p class="hero-sub">
-      당신이 진짜 중요하게 생각하는 가치관은 무엇인가요?<br>
-      직접 선택하고, 실험하고, 경험해보세요!
-    </p>
-    <div class="hero-cta">
-      <div class="hero-cta-row">
-        <a class="btn-primary" href="https://donghaeng.club/meetups/12761" target="_blank">
-          이번 실험 참여하기 →
-        </a>
-      </div>
-      <div class="hero-cta-row">
-        <a class="btn-secondary" href="library.html">
-          가치관 라이브러리 보기
-        </a>
-        <a class="btn-secondary" href="auction.html">
-          가치관 경매 보기
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="hero-cards">
-    <div class="hero-card"><div class="hero-card-icon">🌱</div><div class="hero-card-name">성장</div><div class="hero-card-en">Growth</div></div>
-    <div class="hero-card"><div class="hero-card-icon">🤝</div><div class="hero-card-name">연대감</div><div class="hero-card-en">Solidarity</div></div>
-    <div class="hero-card"><div class="hero-card-icon">🔥</div><div class="hero-card-name">열정</div><div class="hero-card-en">Passion</div></div>
-    <div class="hero-card"><div class="hero-card-icon">🕊️</div><div class="hero-card-name">평화</div><div class="hero-card-en">Peace</div></div>
-  </div>
+<main>
+<!-- 1 HERO -->
+<section class="hero hero-light">
+  <figure class="ph r-16-9"><img src="images/home/hero.jpg" alt="메인 사진 (경매 현장) · 가로형 1920×1080 이상" loading="lazy" onerror="this.remove()"><figcaption>메인 사진 (경매 현장) · 가로형 1920×1080 이상<br>images/home/hero.jpg</figcaption></figure>
+  <div class="copy"><div class="wrap">
+    <h1 class="h1">가치관 실험실</h1>
+    <p class="hero-sub">가치관으로 즐겁게 <b>나</b>를 알아가는 경험</p>
+    <div class="btn-row"><a class="btn light" href="programs.html">프로그램 보기</a><a class="btn light" href="products.html">가치카드 보기</a></div>
+  </div></div>
 </section>
 
-<!-- 01 이번 달 실험 -->
-<section class="experiment" id="experiment">
-  <div class="exp-inner">
-    <div class="reveal">
-      <div class="exp-badge">
-        <span class="exp-badge-dot"></span>
-        지금 진행 중인 실험
-      </div>
-      <h2 class="exp-title">Litmus 공개 실험 #003<br>— 가치관 경매 게임</h2>
-      <p class="exp-desc">내 선택에 비용을 매기고,<br>서로를 예측하는 4번의 심리게임</p>
-      <div class="exp-meta">
-        <div class="exp-meta-row">
-          <div class="exp-meta-icon">📍</div>
-          을지로 · 금요일 저녁 (ft. 동행클럽)
-        </div>
-        <div class="exp-meta-row">
-          <div class="exp-meta-icon">🔬</div>
-          가치관 경매 · 예측 게임 · 심리 실험
-        </div>
-      </div>
-      <a class="btn-exp" href="https://donghaeng.club/meetups/12761" target="_blank">
-        실험 참여하기 →
-      </a>
-    </div>
-    <div class="exp-visual reveal">
-      <div class="exp-card-item">
-        <span class="exp-card-icon2">🪙</span>
-        <div>
-          <div class="exp-card-text">내 가치에 값을 매기는 경매</div>
-          <div class="exp-card-sub">진짜 선택으로 드러나는 우선순위</div>
-        </div>
-      </div>
-      <div class="exp-card-item">
-        <span class="exp-card-icon2">🔮</span>
-        <div>
-          <div class="exp-card-text">서로의 선택을 예측하는 게임</div>
-          <div class="exp-card-sub">매 회차 새로운 룰</div>
-        </div>
-      </div>
-      <div class="exp-card-item">
-        <span class="exp-card-icon2">✨</span>
-        <div>
-          <div class="exp-card-text">나의 가치관 발견</div>
-          <div class="exp-card-sub">내가 무엇을 중요하게 여기는지 선명해지는 시간</div>
-        </div>
-      </div>
+<!-- 2 ABOUT (관점 + 방법) -->
+<section class="section center" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2 class="h2">나를 알아가는 일이 꼭<br>무겁고 진지할 필요는 없으니까.</h2>
+    <p class="lead" style="margin-top:20px">가치관 실험실은 심리학의 이론과 개념을 카드, 게임, 질문, 대화와 같은 일상의 경험으로 만듭니다.</p>
+  </div>
+  <div class="wrap" style="margin-top:72px">
+    <div class="trio">
+      <div class="card"><figure class="ph r-4-3"><img src="images/about/approach-question.jpg" alt="물음표 오브제 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>물음표 오브제 · 4:3<br>images/about/approach-question.jpg</figcaption></figure><p class="tag">QUESTION</p><h3>나에게 질문을 던지고</h3></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><figure class="ph r-4-3"><img src="images/about/approach-experience.jpg" alt="카드와 오브제 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>카드와 오브제 · 4:3<br>images/about/approach-experience.jpg</figcaption></figure><p class="tag">EXPERIENCE</p><h3>선택하고 경험하며</h3></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card"><figure class="ph r-4-3"><img src="images/about/approach-discovery.jpg" alt="거울·유리에 비친 나 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>거울·유리에 비친 나 · 4:3<br>images/about/approach-discovery.jpg</figcaption></figure><p class="tag">DISCOVERY</p><h3>나만의 가치관을 발견합니다</h3></div>
     </div>
   </div>
 </section>
 
-<!-- 02 Litmus는 -->
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="reveal">
-      <div class="section-label">ABOUT LITMUS</div>
-      <h2 class="section-title">가치관 실험실이란?</h2>
-      <p class="section-desc">
-        가치관 실험실은 내가 무엇을 중요하게 여기는 사람인지<br>탐색하고 언어화하는 브랜드입니다.<br><br>
-        우리는 가치관을 통해 반복되는 선택 패턴,<br>관계 속 갈등의 이유, 일과 삶의 방향성을 발견하도록 돕습니다.<br><br>
-        심리학 이론과 경험형 콘텐츠를 기반으로<br>가치관을 더 쉽고 재미있게 이해하도록 설계되었습니다.
-      </p>
-      <div class="about-stats">
-        <div class="stat-card"><div class="stat-num">500+</div><div class="stat-label">누적 참여자</div></div>
-        <div class="stat-card"><div class="stat-num">4.9</div><div class="stat-label">평균 만족도</div></div>
-        <div class="stat-card"><div class="stat-num">30회+</div><div class="stat-label">실험 진행</div></div>
-        <div class="stat-card"><div class="stat-num">60개</div><div class="stat-label">가치 카드</div></div>
-      </div>
-      <div style="margin-top:28px;">
-        <a href="auction.html" style="font-size:14px;color:var(--blue);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:6px;">가치관 경매가 궁금하다면 → <span style="font-size:12px;">직접 탐색해보세요</span></a>
-      </div>
-    </div>
-    <div class="about-right reveal">
-      <div class="about-point">
-        <div class="about-point-num">01</div>
-        <div class="about-point-text"><strong>반복되는 선택 패턴 발견</strong><br>왜 나는 같은 상황에서 늘 비슷한 선택을 할까요?</div>
-      </div>
-      <div class="about-point">
-        <div class="about-point-num">02</div>
-        <div class="about-point-text"><strong>관계 속 갈등의 이유</strong><br>서로 다른 가치관이 충돌할 때 갈등이 생깁니다.</div>
-      </div>
-      <div class="about-point">
-        <div class="about-point-num">03</div>
-        <div class="about-point-text"><strong>일과 삶의 방향성</strong><br>내가 중요하게 여기는 것이 선명해지면 선택이 쉬워집니다.</div>
-      </div>
+<!-- 3 VALUE CARDS 띠 (→ Products) -->
+<section class="band center">
+  <div class="wrap">
+    <p class="eyebrow">Products</p>
+    <h2 class="h2">가치는 생각이 아니라,<br>선택에서 드러납니다.</h2>
+    <p class="lead" style="margin-top:18px">무엇을 고르고 무엇을 내려놓는지. 그 선택의 이유가 당신의 가치관을 말해줍니다.</p>
+    <div class="btn-row"><a class="btn" href="products.html">가치카드 보기 →</a></div>
+  </div>
+  <div class="marquee" aria-label="가치카드 사진"><div class="track" data-marquee><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-01.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 1<br>home/valuecard-01.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-02.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 2<br>home/valuecard-02.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-03.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 3<br>home/valuecard-03.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-04.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 4<br>home/valuecard-04.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-05.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 5<br>home/valuecard-05.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-06.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 6<br>home/valuecard-06.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-07.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 7<br>home/valuecard-07.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-08.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 8<br>home/valuecard-08.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-09.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 9<br>home/valuecard-09.jpg</figcaption></figure></a><a class="mq" href="products.html" aria-label="가치카드 보기"><figure class="ph"><img src="images/home/valuecard-10.jpg" alt="가치카드" loading="lazy" onerror="this.remove()"><figcaption>가치카드 10<br>home/valuecard-10.jpg</figcaption></figure></a></div></div>
+</section>
+
+<!-- 4 VALUE AUCTION -->
+<section class="section">
+  <div class="wrap split">
+    <figure class="ph r-4-3"><img src="images/home/auction-main.jpg" alt="가치관 경매 대표 사진 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>가치관 경매 대표 사진 · 4:3<br>images/home/auction-main.jpg</figcaption></figure>
+    <div>
+      <p class="eyebrow">Value Auction</p>
+      <h2 class="h2">가치관 경매</h2>
+      <p class="lead" style="margin-top:14px">내가 중요하게 생각하는 가치를 직접 선택하고, 그 이유를 발견하는 심리 콘텐츠입니다.</p>
+      <ul class="features">
+        <li><em>01</em>이론을 경험으로 바꾸는 심리 콘텐츠</li>
+        <li><em>02</em>선택과 포기를 통한 가치 탐색</li>
+        <li><em>03</em>선택의 이유를 발견하는 자기이해</li>
+      </ul>
+      <div class="btn-row"><a class="btn primary" href="auction.html">자세히 보기</a></div>
     </div>
   </div>
 </section>
 
-<!-- 03 가치관 라이브러리 미리보기 -->
-<section class="library" id="library">
-  <div class="lib-header reveal">
-    <div class="section-label">VALUE LIBRARY</div>
-    <h2 class="section-title">지금 나에게 중요한 가치는 무엇인가요?<br>끌리는 가치를 천천히 탐색해보세요.</h2>
-    <p class="section-desc">우리는 모두 중요한 가치를 품고 살아갑니다. 하지만 그것을 명확한 언어로 설명하기는 어렵습니다. 가치관 라이브러리는 인간의 보편적 욕구와 삶의 방향을 60개의 가치 언어로 시각화한 탐색 공간입니다.</p>
-  </div>
-  <div class="lib-grid reveal" id="lib-grid"></div>
-  <div class="lib-footer reveal">
-    <a class="btn-lib" href="library.html">전체 라이브러리 탐험하기 →</a>
+<!-- 5 PROGRAMS -->
+<section class="section soft">
+  <div class="wrap">
+    <p class="eyebrow">Programs</p>
+    <h2 class="h2">대상에 맞게 설계되는<br>가치관 경매</h2>
+    <div class="cards3">
+      <a class="card" href="programs.html#couple"><figure class="ph r-4-3"><img src="images/home/program-couple.jpg" alt="커플 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>커플 · 4:3<br>images/home/program-couple.jpg</figcaption></figure><h3>커플</h3><p>서로의 가치관 차이를 발견하고 이해하는 커플 프로그램</p></a>
+      <a class="card" href="programs.html#organization"><figure class="ph r-4-3"><img src="images/home/program-organization.jpg" alt="기업 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>기업 · 4:3<br>images/home/program-organization.jpg</figcaption></figure><h3>기업</h3><p>팀워크, 소통과 협업을 위한 가치관 워크숍</p></a>
+      <a class="card" href="programs.html#education"><figure class="ph r-4-3"><img src="images/home/program-education.jpg" alt="교육 · 4:3" loading="lazy" onerror="this.remove()"><figcaption>교육 · 4:3<br>images/home/program-education.jpg</figcaption></figure><h3>교육</h3><p>부모·자녀의 자기이해부터 상담 전문가의 실무 활용까지</p></a>
+    </div>
+    <div class="btn-row"><a class="btn" href="programs.html">프로그램 보기</a></div>
   </div>
 </section>
 
-<!-- 04 실험 아카이브 -->
-<section class="archive" id="archive">
-  <div class="archive-inner">
-    <div class="reveal">
-      <div class="section-label">EXPERIMENT ARCHIVE</div>
-      <h2 class="section-title">지금까지의 실험들</h2>
-      <p class="section-desc">매번 다른 실험, 매번 다른 발견. Litmus의 실험은 계속됩니다.</p>
-    </div>
-    <div class="archive-grid" id="archive-grid"></div>
+<!-- 6 PARTNERSHIP -->
+<section class="section tint center">
+  <div class="wrap">
+    <p class="eyebrow">Partnership</p>
+    <h2 class="h2">기관 · 기업 협업 문의</h2>
+    <p class="lead" style="margin-top:14px">우리 기관, 조직, 모임에 맞는 가치관 경매를 함께 설계합니다.</p>
+    <div class="logos"><div class="lgi"><img src="images/partners/nhn.png" alt="NHN" onerror="this.remove()"><span>NHN</span></div><div class="lgi"><img src="images/partners/donghaeng.png" alt="동행클럽" onerror="this.remove()"><span>동행클럽</span></div><div class="lgi"><img src="images/partners/ssukssuk.png" alt="쑥쑥찰칵" onerror="this.remove()"><span>쑥쑥찰칵</span></div><div class="lgi"><img src="images/partners/iwill.png" alt="강서아이윌센터" onerror="this.remove()"><span>강서아이윌센터</span></div><div class="lgi"><img src="images/partners/take10.png" alt="테이크텐" onerror="this.remove()"><span>테이크텐</span></div></div>
+    <div class="btn-row"><a class="btn primary" href="partnership.html?type=collab#contact">협업 문의하기</a></div>
   </div>
 </section>
+</main>
 
-<!-- 05 사람들의 가치 기록 -->
-<section class="voices" id="voices">
-  <div class="voices-inner">
-    <div class="voices-label reveal">VOICES FROM LAB</div>
-    <h2 class="voices-title reveal">사람들의 가치 기록</h2>
-    <div class="voices-grid reveal">
-      <div class="voice-card">
-        <div class="voice-quote">"선택 자체보다, 내가 어떤 기준으로 선택하는 사람인지를 먼저 보게 됐습니다."</div>
-        <p class="voice-text">저는 뭘 선택해도 늘 확신이 없었어요. 프로그램을 하면서 제가 '안정'보다 '성장'과 '자율성'을 더 중요하게 여긴다는 걸 알게 됐어요. 그래서 왜 반복적으로 조직문화와 충돌했는지도 이해됐고요.</p>
-        <div class="voice-from">실험 #2 — 일과 기질의 관계 실험 참가자</div>
-      </div>
-      <div class="voice-card">
-        <div class="voice-quote">"결과물은 저희 커플에 핏한 내용이었고, 이제 앞으로 어떤 문제도 해결할 수 있을 것 같아요."</div>
-        <p class="voice-text">결혼 준비 중 감정적으로 힘들어지는 순간들이 있었는데, 처음엔 무겁게만 생각했어요. 그런데 데이트하는 기분으로 참여할 수 있었고, 너무너무 즐겁고 의미있는 시간이었어요.</p>
-        <div class="voice-from">실험 #5 — 커플 가치관 실험 시즌2 참가자</div>
-      </div>
-    </div>
-    <div class="data-row reveal">
-      <div class="data-card">
-        <div class="data-label">가장 많이 선택된 가치 TOP 5</div>
-        <div class="data-items">
-          <div class="data-item"><span class="data-item-name">성장</span><div class="data-bar-wrap"><div class="data-bar" style="width:88%"></div></div><span class="data-pct">88%</span></div>
-          <div class="data-item"><span class="data-item-name">자유</span><div class="data-bar-wrap"><div class="data-bar" style="width:75%"></div></div><span class="data-pct">75%</span></div>
-          <div class="data-item"><span class="data-item-name">관계</span><div class="data-bar-wrap"><div class="data-bar" style="width:68%"></div></div><span class="data-pct">68%</span></div>
-          <div class="data-item"><span class="data-item-name">자율성</span><div class="data-bar-wrap"><div class="data-bar" style="width:61%"></div></div><span class="data-pct">61%</span></div>
-          <div class="data-item"><span class="data-item-name">창의성</span><div class="data-bar-wrap"><div class="data-bar" style="width:54%"></div></div><span class="data-pct">54%</span></div>
-        </div>
-      </div>
-      <div class="data-card">
-        <div class="data-label">인기 가치 조합</div>
-        <div class="combo-items">
-          <div class="combo-item"><span class="combo-tag">성장</span><span class="combo-plus">+</span><span class="combo-tag">자율성</span><span class="combo-arrow">→</span><span style="font-size:12px;color:rgba(255,255,255,0.5);">창업가형</span></div>
-          <div class="combo-item"><span class="combo-tag">관계</span><span class="combo-plus">+</span><span class="combo-tag">헌신</span><span class="combo-arrow">→</span><span style="font-size:12px;color:rgba(255,255,255,0.5);">돌봄형</span></div>
-          <div class="combo-item"><span class="combo-tag">창의성</span><span class="combo-plus">+</span><span class="combo-tag">자유</span><span class="combo-arrow">→</span><span style="font-size:12px;color:rgba(255,255,255,0.5);">탐험가형</span></div>
-          <div class="combo-item"><span class="combo-tag">안정</span><span class="combo-plus">+</span><span class="combo-tag">책임감</span><span class="combo-arrow">→</span><span style="font-size:12px;color:rgba(255,255,255,0.5);">수호자형</span></div>
-        </div>
-      </div>
-      <div class="data-card">
-        <div class="data-label">참여자들이 남긴 가치 문장</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.55;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">"나는 자유롭게 성장하는 삶을 원한다."</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.55;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">"연결되어 있을 때 내가 살아있음을 느낀다."</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.55;">"창의적인 도전이 나를 움직이게 한다."</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 가치 스토어 -->
-<section class="store" id="store">
-  <div class="store-inner">
-    <div class="reveal">
-      <div class="section-label">VALUE STORE</div>
-      <p class="store-quote">"가치관은 머릿속 관념이 아니라,<br>손에 잡히는 도구가 되어야 합니다."</p>
-      <p class="store-desc">가치 Store는 'Litmus'에서 발견한 당신만의 가치를 일상 속에서 잊지 않고 사용할 수 있도록 돕는 물리적인 도구와 굿즈를 만듭니다.</p>
-      <a class="btn-store" href="https://tumblbug.com/ulit" target="_blank">가치발견 카드 ft. 텀블벅 보기 →</a>
-    </div>
-    <div class="store-visual reveal">
-      <a class="store-item" href="https://tumblbug.com/ulit" target="_blank"><div class="store-item-icon">🃏</div><div class="store-item-name">가치발견 카드</div><div class="store-item-badge on-sale">판매 중 →</div></a>
-      <div class="store-item"><div class="store-item-icon">🗂️</div><div class="store-item-name">확장판</div><div class="store-item-badge">준비 중</div></div>
-      <div class="store-item"><div class="store-item-icon">🏅</div><div class="store-item-name">가치 뱃지</div><div class="store-item-badge">준비 중</div></div>
-      <div class="store-item"><div class="store-item-icon">🧰</div><div class="store-item-name">상담사 키트</div><div class="store-item-badge">준비 중</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 Join the Lab -->
-<section class="cta-section" id="join">
-  <h2 class="cta-title reveal">Litmus 실험에 함께하세요</h2>
-  <p class="cta-sub reveal">다음 실험이 궁금하다면 인스타그램을 팔로우하거나<br>지금 열린 실험에 바로 참여하세요.</p>
-  <div class="cta-buttons reveal">
-    <a class="btn-white" href="https://donghaeng.club/meetups/12761" target="_blank">이번 실험 참여하기 →</a>
-    <a class="btn-outline-white" href="https://www.instagram.com/ulit_offical/" target="_blank">@ulit_offical 팔로우</a>
-  </div>
-  <div class="cta-links reveal">
-    <a class="cta-link" href="mailto:sungwc3@naver.com">기업 · 기관 협업 문의 →</a>
-    <a class="cta-link" href="library.html">가치관 라이브러리 →</a>
-  </div>
-</section>
-
-<footer>
-  <span class="footer-brand">가치관 실험실 "Litmus"</span>
-  <span class="footer-copy">© 2026 Litmus Value Lab. All rights reserved.</span>
-</footer>
-
-<script>
-const libCards = [
-  {name:'가족',en:'Family',emoji:'👨‍👩‍👧',f:'1_family.png'},
-  {name:'건강',en:'Health',emoji:'💪',f:'2_health.png'},
-  {name:'연대감',en:'belonging',emoji:'🤝',f:'3_belonging.png'},
-  {name:'감사',en:'Appreciation',emoji:'🙏',f:'4_appreciation.png'},
-  {name:'복지',en:'Welfare',emoji:'🛟',f:'5_welfare.png'},
-  {name:'안정',en:'Stability',emoji:'🪨',f:'6_stability.png'},
-  {name:'청결',en:'cleanliness',emoji:'🧼',f:'7_cleanliness.png'},
-  {name:'조화',en:'Harmony',emoji:'🎼',f:'8_harmony.png'},
-  {name:'예의',en:'Politeness',emoji:'🌸',f:'9_politeness.png'},
-  {name:'친절함',en:'Kindness',emoji:'💙',f:'10_kindness.png'},
-  {name:'성실',en:'Diligence',emoji:'🐝',f:'11_diligence.png'},
-  {name:'균형',en:'Balance',emoji:'⚖️',f:'12_balance.png'},
-  {name:'수용',en:'Acceptance',emoji:'🌊',f:'13_acceptance.png'},
-  {name:'근본',en:'Heritage',emoji:'🌳',f:'14_heritage.png'},
-  {name:'겸손',en:'Humility',emoji:'🌾',f:'15_humility.png'},
-  {name:'헌신',en:'Devotion',emoji:'❤️',f:'16_devotion.png'},
-  {name:'사랑',en:'love',emoji:'💛',f:'17_love.png'},
-  {name:'신뢰',en:'Trust',emoji:'🔗',f:'18_trust.png'},
-  {name:'책임감',en:'Responsibility',emoji:'🎯',f:'19_responsibility.png'},
-  {name:'의미',en:'Meaning',emoji:'🕯️',f:'20_meaning.png'},
-  {name:'정직함',en:'Honesty',emoji:'✨',f:'21_honesty.png'},
-  {name:'신앙',en:'Faith',emoji:'✝️',f:'22_faith.png'},
-  {name:'우정',en:'friendship',emoji:'🫂',f:'23_friendship.png'},
-  {name:'용서',en:'Forgiving',emoji:'🤍',f:'24_forgiving.png'},
-  {name:'봉사',en:'Service',emoji:'🤲',f:'25_service.png'},
-  {name:'지혜',en:'Wisdom',emoji:'🦉',f:'26_wisdom.png'},
-  {name:'평온',en:'Calm',emoji:'🍃',f:'27_calm.png'},
-  {name:'배려',en:'Empathy',emoji:'💙',f:'28_empathy.png'},
-  {name:'평등',en:'Equality',emoji:'🌈',f:'29_equality.png'},
-  {name:'평화',en:'peace',emoji:'☮️',f:'30_peace.png'},
-  {name:'자연주의',en:'nature',emoji:'🌿',f:'31_nature.png'},
-  {name:'아름다움',en:'beauty',emoji:'🌺',f:'32_beauty.png'},
-  {name:'정의',en:'justice',emoji:'⚖️',f:'33_justice.png'},
-  {name:'환경보호',en:'environment',emoji:'🌍',f:'34_environment.png'},
-  {name:'성장',en:'growth',emoji:'🌱',f:'35_growth.png'},
-  {name:'프라이버시',en:'Privacy',emoji:'🔒',f:'36_privacy.png'},
-  {name:'자율성',en:'Independence',emoji:'🦅',f:'37_independence.png'},
-  {name:'자유',en:'Freedom',emoji:'🕊️',f:'38_freedom.png'},
-  {name:'자존감',en:'Self-respect',emoji:'💜',f:'39_selfrespect.png'},
-  {name:'창의성',en:'Creativity',emoji:'🎨',f:'40_creativity.png'},
-  {name:'자기효능감',en:'Self-efficacy',emoji:'🔋',f:'41_selfefficacy.png'},
-  {name:'열정',en:'Passion',emoji:'🔥',f:'42_passion.png'},
-  {name:'경험',en:'experience',emoji:'🗺️',f:'43_experience.png'},
-  {name:'도전',en:'Challenge',emoji:'🚩',f:'44_challenge.png'},
-  {name:'호기심',en:'Curiosity',emoji:'🔭',f:'45_curiosity.png'},
-  {name:'변화',en:'Change',emoji:'🔄',f:'46_change.png'},
-  {name:'유머',en:'Humor',emoji:'😄',f:'47_humor.png'},
-  {name:'쾌락',en:'Pleasure',emoji:'🎉',f:'48_pleasure.png'},
-  {name:'재미',en:'Enjoyment',emoji:'🎈',f:'49_enjoyment.png'},
-  {name:'모험',en:'Adventure',emoji:'🌟',f:'50_adventure.png'},
-  {name:'성공',en:'Success',emoji:'🏆',f:'51_success.png'},
-  {name:'영향력',en:'Influence',emoji:'⚡',f:'52_influence.png'},
-  {name:'유능한',en:'Capability',emoji:'⭐',f:'53_capability.png'},
-  {name:'야망',en:'Ambition',emoji:'🚀',f:'54_ambition.png'},
-  {name:'지성',en:'Intelligence',emoji:'📖',f:'55_intelligence.png'},
-  {name:'부',en:'Wealth',emoji:'💎',f:'56_wealth.png'},
-  {name:'존재감',en:'Presence',emoji:'👑',f:'57_presence.png'},
-  {name:'리더십',en:'Leadership',emoji:'🧭',f:'58_leadership.png'},
-  {name:'인정',en:'Esteem',emoji:'👍',f:'59_esteem.png'},
-  {name:'품위',en:'Dignity',emoji:'🎗️',f:'60_dignity.png'},
-];
-const grid = document.getElementById('lib-grid');
-const shuffled = libCards.slice().sort(() => Math.random() - 0.5);
-shuffled.slice(0, 6).forEach(c => {
-  const el = document.createElement('a');
-  el.className = 'lib-card';
-  el.href = 'library.html';
-  const imgTag = window.LITMUS_HAS_IMAGES
-    ? `<img src="images/${c.f}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="lib-card-placeholder" style="display:none">${c.emoji}</div>`
-    : `<div class="lib-card-placeholder" style="display:flex">${c.emoji}</div>`;
-  el.innerHTML = `
-    ${imgTag}
-    <div class="lib-card-name">${c.name}</div>
-    <div class="lib-card-en">${c.en}</div>
-  `;
-  grid.appendChild(el);
-});
-
-const archives = [
-  {
-    num:'실험 #1', name:'커플 가치관 실험', img:'exp1.jpg',
-    category:'관계 실험',
-    desc:'PREPARE/ENRICH 검사를 색다른 공간과 컨셉으로 재해석한 관계 탐색 실험',
-    tags:['#관계실험','#커플','#PREPARE_ENRICH'],
-    record:{date:'2024년 6월', place:'YPT 파티룸', target:'결혼 적령기 커플'}
-  },
-  {
-    num:'실험 #2', name:'일과 기질의 관계 실험', img:'exp2.jpg',
-    category:'일과 성장 실험',
-    desc:'기질과 가치관이 일에 미치는 영향을 탐색하는 실험',
-    tags:['#일과성장실험','#TCI','#가치관경매','#기업'],
-    record:{date:'2024년 7월', place:'로컬 모티브', target:'NHN 직원'}
-  },
-  {
-    num:'실험 #3', name:'스타트업 가치관 팀 빌딩 실험', img:'exp3.jpg',
-    category:'일과 성장 실험',
-    desc:'팀의 기질, 강점, 가치를 연결하여 조직의 방향성을 탐색하는 실험',
-    tags:['#일과성장실험','#TCI','#강점검사','#가치관경매','#스타트업'],
-    record:{date:'2024년 8월', place:'쑥쑥찰칵 오피스', target:'쑥쑥찰칵 임직원'}
-  },
-  {
-    num:'실험 #4', name:'가치관 경매 시즌 1–5', img:'exp4.jpg',
-    category:'커뮤니티 실험',
-    desc:'가치관을 직접 선택하고 거래하며 자신의 기준을 발견하는 실험',
-    tags:['#커뮤니티실험','#가치관경매','#넷플연가'],
-    record:{date:'2024년 9월 — 현재', place:'홍대 · 을지로 사생활', target:'20–30대 직장인', note:'넷플연가 5회 진행'}
-  },
-  {
-    num:'실험 #5', name:'가치관 오픈 테이블', img:'exp5.jpg',
-    category:'커뮤니티 실험',
-    desc:'TCI와 가치관 경매를 통해 서로의 기준을 나누는 오픈 커뮤니티 실험',
-    tags:['#커뮤니티실험','#TCI','#가치관경매'],
-    record:{date:'2025년 3월', place:'로컬 모티브', target:'30–40대 커뮤니티'}
-  },
-  {
-    num:'실험 #6', name:'커플 가치관 실험 2 · 커플의 맛', img:'exp6.jpg',
-    category:'관계 실험',
-    desc:'커플 심리검사를 다이닝 코스로 재해석한 관계 탐색 실험',
-    tags:['#관계실험','#커플','#심리검사','#다이닝'],
-    record:{date:'2025년 7월', place:'스페이스 룸', target:'미혼 및 기혼 커플'}
-  },
-  {
-    num:'실험 #7', name:'가치관 딥다이브', img:'exp7.jpg',
-    category:'일과 성장 실험',
-    desc:'TCI, 가치관 경매, 감정 탐색, 현실치료를 통해 자신을 깊이 이해하는 4회기 탐색 프로그램',
-    tags:['#일과성장실험','#TCI','#가치관경매','#감정탐색','#현실치료'],
-    record:{date:'2025년 9월', place:'을지로 사생활', target:'30대 직장인'}
-  },
-  {
-    num:'실험 #8', name:'사업가의 가치관 실험', img:'exp8.jpg',
-    category:'일과 성장 실험',
-    desc:'성과를 넘어 사업을 지속하게 만드는 선택의 기준을 탐색하는 실험',
-    tags:['#일과성장실험','#가치관경매','#소상공인','#성과보고회'],
-    record:{date:'2025년 12월 17일', place:'페이스쉐어 서울역센터 루비홀', target:'소상공인 대표 50명'}
-  },
-  {
-    num:'실험 #9', name:'가치관 오픈 테이블 S2', img:'exp9.jpg',
-    category:'커뮤니티 실험',
-    desc:'소규모 그룹에서 깊이 있는 가치관 대화를 나누는 실험',
-    tags:['#커뮤니티실험','#가치관경매'],
-    record:{date:'2026년 2월', place:'토닥토닥 힐링센터', target:'40–50대 직장인'}
-  },
-];
-const arcGrid = document.getElementById('archive-grid');
-const ARC_INITIAL = 4;
-function renderArcCard(a){
-  const el = document.createElement('div');
-  el.className = 'arc-card reveal';
-  const imgTag = window.LITMUS_HAS_IMAGES
-    ? `<img src="images/${a.img}" alt="${a.name}" class="arc-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="arc-img-placeholder" style="display:none">🔬</div>`
-    : `<div class="arc-img-placeholder" style="display:flex">🔬</div>`;
-  const tagsHtml = a.tags.map(t=>`<span class="arc-tag">${t}</span>`).join('');
-  const r = a.record;
-  const recordHtml = `
-    ${r.date ? `<div class="arc-record-row"><span class="arc-record-icon">📅</span>${r.date}</div>` : ''}
-    ${r.place ? `<div class="arc-record-row"><span class="arc-record-icon">📍</span>${r.place}</div>` : ''}
-    ${r.target ? `<div class="arc-record-row"><span class="arc-record-icon">👥</span>${r.target}</div>` : ''}
-    ${r.note ? `<div class="arc-record-row"><span class="arc-record-icon">📌</span>${r.note}</div>` : ''}
-  `;
-  el.innerHTML = `
-    <div class="arc-num">${a.num}</div>
-    <div class="arc-name">${a.name}</div>
-    <div class="arc-desc">${a.desc}</div>
-    <div class="arc-tags">${tagsHtml}</div>
-    ${imgTag}
-    <div class="arc-expandable">
-      <div class="arc-expand-inner">
-        <div class="arc-record">${recordHtml}</div>
-      </div>
-    </div>
-  `;
-  return el;
-}
-archives.slice(0, ARC_INITIAL).forEach(a => arcGrid.appendChild(renderArcCard(a)));
-if (archives.length > ARC_INITIAL) {
-  const more = document.createElement('div');
-  more.className = 'archive-more reveal';
-  more.innerHTML = `<button class="btn-arc-more" type="button">더보기 <span class="btn-arc-count">+${archives.length - ARC_INITIAL}</span></button>`;
-  arcGrid.parentElement.appendChild(more);
-  more.querySelector('button').addEventListener('click', () => {
-    archives.slice(ARC_INITIAL).forEach(a => {
-      const card = renderArcCard(a);
-      card.classList.add('visible');
-      arcGrid.appendChild(card);
-    });
-    more.remove();
-  });
-}
-
-// Scroll reveal
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
-},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// 햄버거 메뉴
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('on');
-  mobileMenu.classList.toggle('on');
-});
-function closeMenu() {
-  hamburger.classList.remove('on');
-  mobileMenu.classList.remove('on');
-}
-</script>
-<script src="tweaks.js" defer></script>
+<div id="site-footer"></div>
+<script src="js/layout.js"></script>
 </body>
 </html>
